@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Adviento para Raquel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #0a0a0a;
+      --graphite: #161616;
+      --bone: #ededed;
+      --ash: #c2c2c2;
+      --slate: #777;
+      --hairline: rgba(229,229,229,.16);
+      --glass: rgba(212,212,212,.075);
+      --green: #244b3b;
+      --green-light: #8eaa91;
+      --cranberry: #642b38;
+      --gold: #d7b779;
+      --radius-card: 24px;
+      --font: 'DM Sans', Inter, system-ui, sans-serif;
+      --display: 'Geist', Inter, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      padding: 28px 20px 48px;
+      overflow-x: hidden;
+      background:
+        linear-gradient(180deg, rgba(5, 10, 17, .68), rgba(5, 8, 13, .88) 45%, rgba(5, 8, 13, .96)),
+        url('https://images.unsplash.com/photo-1639162147706-d881071f6ac2?auto=format&fit=crop&w=2400&q=85') center top / cover fixed,
+        var(--void);
+      color: var(--bone);
+      font-family: var(--font);
+      font-weight: 400;
+    }
+
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: .48;
+      background-image:
+        radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,.9) 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 72% 14%, rgba(255,255,255,.8) 50%, transparent 60%),
+        radial-gradient(2px 2px at 42% 68%, rgba(255,255,255,.75) 50%, transparent 60%),
+        radial-gradient(1px 1px at 88% 55%, rgba(255,255,255,.8) 50%, transparent 60%),
+        radial-gradient(2px 2px at 8% 82%, rgba(255,255,255,.7) 50%, transparent 60%);
+      background-size: 260px 260px, 330px 330px, 410px 410px, 290px 290px, 370px 370px;
+      animation: snowfall 24s linear infinite;
+    }
+    @keyframes snowfall { from { background-position: 0 -260px, 0 -330px, 0 -410px, 0 -290px, 0 -370px; } to { background-position: 0 520px, 0 660px, 0 820px, 0 580px, 0 740px; } }
+    .page { position: relative; z-index: 1; width: min(1120px, 100%); margin: 0 auto; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 380px; padding: clamp(28px, 6vw, 64px);
+      display: flex; flex-direction: column; justify-content: center;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 40px;
+      background:
+        linear-gradient(90deg, rgba(7,13,28,.78) 0%, rgba(7,13,28,.45) 55%, rgba(7,13,28,.15) 100%),
+        url("https://images.unsplash.com/photo-1703270102010-0003360a821f?auto=format&fit=crop&w=1920&q=80") center / cover no-repeat,
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20400%27%20preserveAspectRatio%3D%27xMaxYMax%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27s%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b1630%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2335588a%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27g%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffe7a8%27%20stop-opacity%3D%27.65%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffe7a8%27%20stop-opacity%3D%270%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%271200%27%20height%3D%27400%27%20fill%3D%27url%28%23s%29%27/%3E%3Ccircle%20cx%3D%271060%27%20cy%3D%2780%27%20r%3D%2778%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%271060%27%20cy%3D%2780%27%20r%3D%2732%27%20fill%3D%27%23fff3cf%27/%3E%3Cpath%20d%3D%27M0%20300Q220%20225%20470%20295T900%20275T1200%20285V400H0Z%27%20fill%3D%27%238fa9cb%27/%3E%3Cpath%20d%3D%27M40%20210L56%20250H24Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M40%20232L62%20273H18Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M40%20253L67%20293H13Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%2736%27%20y%3D%27291%27%20width%3D%278%27%20height%3D%2711%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M95%20185L117%20239H73Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M95%20214L124%20269H66Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M95%20243L131%20295H59Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%2791%27%20y%3D%27293%27%20width%3D%278%27%20height%3D%2714%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M420%20220L434%20256H406Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M420%20239L439%20276H401Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M420%20258L444%20294H396Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%27416%27%20y%3D%27292%27%20width%3D%278%27%20height%3D%2710%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M600%20210L618%20255H582Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M600%20234L624%20280H576Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M600%20258L630%20302H570Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%27596%27%20y%3D%27300%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M655%20235L668%20266H642Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M655%20252L672%20284H638Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M655%20269L676%20299H634Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%27651%27%20y%3D%27298%27%20width%3D%278%27%20height%3D%278%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M1130%20170L1153%20228H1107Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M1130%20201L1161%20261H1099Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M1130%20232L1169%20290H1091Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%271126%27%20y%3D%27287%27%20width%3D%278%27%20height%3D%2716%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M1180%20215L1197%20258H1163Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M1180%20238L1203%20282H1157Z%27%20fill%3D%27%231d3d4a%27/%3E%3Cpath%20d%3D%27M1180%20261L1208%20302H1152Z%27%20fill%3D%27%231d3d4a%27/%3E%3Crect%20x%3D%271176%27%20y%3D%27300%27%20width%3D%278%27%20height%3D%2711%27%20fill%3D%27%233b2a22%27/%3E%3Cpath%20d%3D%27M0%20345Q300%20290%20620%20345T1200%20325V400H0Z%27%20fill%3D%27%23dce8f5%27/%3E%3Ccircle%20cx%3D%27770%27%20cy%3D%27320%27%20r%3D%2795%27%20fill%3D%27url%28%23g%29%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M715%20285H825V350H715Z%27%20fill%3D%27%236b3f2c%27/%3E%3Cpath%20d%3D%27M700%20290L770%20235L840%20290Z%27%20fill%3D%27%237d2f37%27/%3E%3Cpath%20d%3D%27M700%20290L770%20235L840%20290L828%20292L770%20247L712%20292Z%27%20fill%3D%27%23fff%27/%3E%3Crect%20x%3D%27730%27%20y%3D%27303%27%20width%3D%2724%27%20height%3D%2722%27%20fill%3D%27%23ffd977%27/%3E%3Crect%20x%3D%27788%27%20y%3D%27303%27%20width%3D%2724%27%20height%3D%2722%27%20fill%3D%27%23ffd977%27/%3E%3Crect%20x%3D%27761%27%20y%3D%27318%27%20width%3D%2720%27%20height%3D%2732%27%20fill%3D%27%232f1c16%27/%3E%3Cpath%20d%3D%27M965%20150L1004%20247H926Z%27%20fill%3D%27%231f5a41%27/%3E%3Cpath%20d%3D%27M965%20202L1017%20300H913Z%27%20fill%3D%27%231f5a41%27/%3E%3Cpath%20d%3D%27M965%20253L1030%20348H900Z%27%20fill%3D%27%231f5a41%27/%3E%3Crect%20x%3D%27961%27%20y%3D%27344%27%20width%3D%278%27%20height%3D%2726%27%20fill%3D%27%233b2a22%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27210%27%20r%3D%276%27%20fill%3D%27%23e8505b%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27978%27%20cy%3D%27235%27%20r%3D%276%27%20fill%3D%27%23ffd977%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27938%27%20cy%3D%27262%27%20r%3D%276%27%20fill%3D%27%23ffd977%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27970%27%20cy%3D%27275%27%20r%3D%276%27%20fill%3D%27%23e8505b%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271000%27%20cy%3D%27262%27%20r%3D%276%27%20fill%3D%27%238fd0ff%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27925%27%20cy%3D%27320%27%20r%3D%276%27%20fill%3D%27%23e8505b%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27955%27%20cy%3D%27305%27%20r%3D%276%27%20fill%3D%27%238fd0ff%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27990%27%20cy%3D%27318%27%20r%3D%276%27%20fill%3D%27%23ffd977%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%271010%27%20cy%3D%27330%27%20r%3D%276%27%20fill%3D%27%23e8505b%27%20opacity%3D%271%27/%3E%3Ccircle%20cx%3D%27960%27%20cy%3D%27340%27%20r%3D%276%27%20fill%3D%27%23ffd977%27%20opacity%3D%271%27/%3E%3Cpath%20d%3D%27M965%20132L970%20145H984L973%20153L977%20167L965%20159L953%20167L957%20153L946%20145H960Z%27%20fill%3D%27%23ffd977%27/%3E%3Ccircle%20cx%3D%27663%27%20cy%3D%2777%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2798%27%20cy%3D%2737%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271193%27%20cy%3D%2729%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%27222%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27492%27%20cy%3D%2746%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271158%27%20cy%3D%2763%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%271193%27%20cy%3D%2731%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27452%27%20cy%3D%2723%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27858%27%20cy%3D%2773%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27631%27%20cy%3D%27286%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271191%27%20cy%3D%27292%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27199%27%20cy%3D%27280%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27122%27%20cy%3D%27316%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271088%27%20cy%3D%27218%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271199%27%20cy%3D%27232%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27508%27%20cy%3D%2792%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271176%27%20cy%3D%27153%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27919%27%20cy%3D%27147%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271048%27%20cy%3D%27214%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27311%27%20cy%3D%27250%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27158%27%20cy%3D%27285%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27717%27%20cy%3D%27304%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27934%27%20cy%3D%2735%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27970%27%20cy%3D%27356%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27634%27%20cy%3D%27331%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27790%27%20cy%3D%27342%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27945%27%20cy%3D%27181%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27239%27%20cy%3D%27252%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27588%27%20cy%3D%2766%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27800%27%20cy%3D%27254%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27919%27%20cy%3D%27205%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27881%27%20cy%3D%27281%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27850%27%20cy%3D%27183%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27309%27%20cy%3D%2742%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27475%27%20cy%3D%27337%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27993%27%20cy%3D%27301%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27577%27%20cy%3D%272%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271094%27%20cy%3D%27189%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271055%27%20cy%3D%27316%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271145%27%20cy%3D%27200%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27807%27%20cy%3D%2753%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27820%27%20cy%3D%2731%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27427%27%20cy%3D%27225%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27696%27%20cy%3D%27307%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27290%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27207%27%20cy%3D%27186%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27425%27%20cy%3D%27314%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27516%27%20cy%3D%27177%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27251%27%20cy%3D%2759%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27983%27%20cy%3D%27247%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27295%27%20cy%3D%2752%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27542%27%20cy%3D%27245%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%27105%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271112%27%20cy%3D%2713%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27186%27%20cy%3D%27356%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27751%27%20cy%3D%2785%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271090%27%20cy%3D%27277%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27456%27%20cy%3D%27313%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27820%27%20cy%3D%27378%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271060%27%20cy%3D%27252%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%2759%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%2799%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27715%27%20cy%3D%27186%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27209%27%20cy%3D%27116%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27691%27%20cy%3D%27104%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%27245%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27173%27%20cy%3D%27338%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27408%27%20cy%3D%27244%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27680%27%20cy%3D%2744%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27822%27%20cy%3D%27380%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27325%27%20cy%3D%2787%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27309%27%20cy%3D%27302%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27299%27%20cy%3D%27313%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27717%27%20cy%3D%2779%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%27371%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27285%27%20cy%3D%27222%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%2757%27%20cy%3D%27128%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271026%27%20cy%3D%27123%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%271114%27%20cy%3D%27214%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27724%27%20cy%3D%27234%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27267%27%20cy%3D%27272%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%271045%27%20cy%3D%279%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2776%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27969%27%20cy%3D%27316%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27126%27%20cy%3D%27166%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%271147%27%20cy%3D%2729%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27567%27%20cy%3D%2721%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27926%27%20cy%3D%27287%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27907%27%20cy%3D%27166%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27567%27%20cy%3D%27231%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27507%27%20cy%3D%27357%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27414%27%20cy%3D%27229%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27249%27%20cy%3D%27200%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%27343%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27149%27%20cy%3D%27108%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27316%27%20cy%3D%27366%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27518%27%20cy%3D%2770%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27192%27%20cy%3D%27203%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27458%27%20cy%3D%2782%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27827%27%20cy%3D%27173%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27730%27%20cy%3D%27163%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27749%27%20cy%3D%279%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27939%27%20cy%3D%27225%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27678%27%20cy%3D%27264%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27131%27%20cy%3D%2757%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%27135%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3Ccircle%20cx%3D%27371%27%20cy%3D%27138%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.7%27/%3E%3Ccircle%20cx%3D%27529%27%20cy%3D%27207%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%271054%27%20cy%3D%27292%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%20opacity%3D%270.9%27/%3E%3Ccircle%20cx%3D%27669%27%20cy%3D%2745%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%270.45%27/%3E%3C/svg%3E") right bottom / cover no-repeat,
+        #0b1630;
+    }
+    h1 {
+      max-width: 720px; margin: 0;
+      font-family: var(--font); font-size: clamp(42px, 7vw, 76px);
+      line-height: .98; letter-spacing: -.065em; font-weight: 500;
+      color: #fff;
+    }
+    .hero-note {
+      display: flex; align-items: center; gap: 10px; margin-top: 30px;
+      color: rgba(255,255,255,.76); font-size: 13px;
+    }
+
+    .progress-wrap { display: flex; align-items: center; gap: 13px; min-width: 170px; }
+    .progress-track { width: 110px; height: 5px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.13); }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), #d9e3ed); transition: width .3s ease; }
+    .progress-number { color: var(--ash); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 16px; margin: 42px 2px 18px;
+    }
+    .section-heading h2 {
+      font-family: var(--display); font-size: clamp(22px, 3vw, 30px);
+      font-weight: 500; letter-spacing: -.035em;
+    }
+    .section-heading p { margin-top: 5px; color: var(--slate); font-size: 13px; }
+
+    .calendar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .day {
+      position: relative; min-width: 0; aspect-ratio: 1.16;
+      perspective: 900px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .day input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .gift, .door {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      border-radius: 20px; overflow: hidden;
+    }
+    .gift {
+      flex-direction: column; gap: 9px; padding: 14px;
+      border: 1px solid rgba(229,229,229,.18);
+      background: rgba(212,212,212,.085);
+      backdrop-filter: blur(10px); text-align: center;
+      color: var(--bone); line-height: 1.35; font-size: clamp(11px, 1.25vw, 14px);
+    }
+    .gift b { font-size: clamp(22px, 3vw, 31px); font-weight: 400; }
+    .gift small { color: var(--slate); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .door {
+      transform-origin: left center; backface-visibility: hidden;
+      transition: transform .7s cubic-bezier(.2,.75,.2,1), opacity .55s ease, filter .3s ease;
+      background: linear-gradient(160deg, var(--c1, #2f6b50), var(--c2, #163b2b));
+      border: 1px solid rgba(240,215,162,.55);
+      color: #fff7e7; font-family: var(--display);
+      box-shadow: 0 8px 18px rgba(0,0,0,.35);
+    }
+    .door::before {
+      content: ""; position: absolute; inset: 8px;
+      border: 1px solid rgba(240,215,162,.5); border-radius: 999px 999px 8px 8px;
+    }
+    .door-number { font-size: clamp(34px, 4.5vw, 52px); font-weight: 500; letter-spacing: -.04em; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .day:nth-child(3n + 2) .door { --c1: #9a3f50; --c2: #521f2d; }
+    .day:nth-child(3n) .door { --c1: #3e5a82; --c2: #1e2d47; }
+    .day.final .door { --c1: #b8934f; --c2: #6f5026; }
+    .day input:enabled ~ .door { box-shadow: 0 0 0 1px var(--gold), 0 0 20px rgba(215,183,121,.4); }
+    .day:hover input:enabled ~ .door { transform: rotateY(-14deg); }
+    .day input:checked ~ .door, .day:hover input:checked ~ .door { transform: rotateY(-108deg); opacity: 0; }
+    .day input:focus-visible ~ .door { outline: 2px solid #fff; outline-offset: 4px; }
+    .day input:disabled ~ .door { filter: brightness(.72) saturate(.75); cursor: not-allowed; }
+    .day.is-open .gift { border-color: rgba(215,183,121,.35); }
+    .day.is-locked { cursor: not-allowed; }
+    .day.is-locked .gift { opacity: .38; }
+
+    @media (min-width: 760px) {
+      body { padding-top: 36px; }
+      .calendar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; }
+      .day { aspect-ratio: 1.05; }
+    }
+    @media (max-width: 520px) {
+      body { padding: 18px 14px 34px; }
+      .hero { min-height: 420px; justify-content: flex-start; border-radius: 28px; padding: 32px 23px; background-size: auto, cover, auto 260px; background-position: 0 0, center, 90% bottom; }
+      .progress-wrap { width: 100%; justify-content: space-between; }
+      .progress-track { flex: 1; }
+      .section-heading { align-items: start; flex-direction: column; margin-top: 34px; }
+      .calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+      .day { aspect-ratio: .94; }
+      .gift, .door { border-radius: 15px; }
+      .gift { padding: 8px; gap: 6px; font-size: 11px; }
+      .gift b { font-size: 24px; }
+      .door::before { inset: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Un diciembre<br>lleno de magia.</h1>
+      <div class="hero-note"><span>Hecho con cariño, para Raquel.</span></div>
+    </header>
+
+    <section aria-label="Calendario de adviento">
+      <div class="section-heading">
+        <div>
+          <h2>Calendario de adviento</h2>
+          <p>Abre una puerta cada día hasta Navidad.</p>
+        </div>
+        <div class="progress-wrap" aria-live="polite">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-number" id="progressText">0 / 24 abiertos</span>
+        </div>
+      </div>
+
+      <main class="calendar" id="calendar">
+        <label class="day"><input type="checkbox" aria-label="Abrir día 1"><span class="gift"><b>❤️</b><span>Empieza la cuenta atrás contigo</span><small>Día 01</small></span><span class="door"><span class="door-number">1</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 2"><span class="gift"><b>😊</b><span>Me encanta tu sonrisa</span><small>Día 02</small></span><span class="door"><span class="door-number">2</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 3"><span class="gift"><b>☕</b><span>Vale por un chocolate caliente</span><small>Día 03</small></span><span class="door"><span class="door-number">3</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 4"><span class="gift"><b>🎵</b><span>Hoy te dedico una canción</span><small>Día 04</small></span><span class="door"><span class="door-number">4</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 5"><span class="gift"><b>🤗</b><span>Vale por un abrazo muy largo</span><small>Día 05</small></span><span class="door"><span class="door-number">5</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 6"><span class="gift"><b>⭐</b><span>Eres mi persona favorita</span><small>Día 06</small></span><span class="door"><span class="door-number">6</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 7"><span class="gift"><b>🎬</b><span>Vale por peli, tú eliges</span><small>Día 07</small></span><span class="door"><span class="door-number">7</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 8"><span class="gift"><b>📸</b><span>Recordemos nuestra primera foto</span><small>Día 08</small></span><span class="door"><span class="door-number">8</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 9"><span class="gift"><b>💆</b><span>Vale por un masaje</span><small>Día 09</small></span><span class="door"><span class="door-number">9</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 10"><span class="gift"><b>😂</b><span>Contigo me río más</span><small>Día 10</small></span><span class="door"><span class="door-number">10</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 11"><span class="gift"><b>🍕</b><span>Vale por una cena juntos</span><small>Día 11</small></span><span class="door"><span class="door-number">11</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 12"><span class="gift"><b>💌</b><span>Mitad del camino y te quiero entera</span><small>Día 12</small></span><span class="door"><span class="door-number">12</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 13"><span class="gift"><b>🍀</b><span>Qué suerte haberte encontrado</span><small>Día 13</small></span><span class="door"><span class="door-number">13</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 14"><span class="gift"><b>🚶</b><span>Vale por un paseo viendo luces</span><small>Día 14</small></span><span class="door"><span class="door-number">14</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 15"><span class="gift"><b>🍪</b><span>Hagamos galletas</span><small>Día 15</small></span><span class="door"><span class="door-number">15</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 16"><span class="gift"><b>💪</b><span>Estoy orgulloso de ti</span><small>Día 16</small></span><span class="door"><span class="door-number">16</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 17"><span class="gift"><b>🎲</b><span>Vale por una tarde de juegos</span><small>Día 17</small></span><span class="door"><span class="door-number">17</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 18"><span class="gift"><b>🌙</b><span>Eres mi último pensamiento del día</span><small>Día 18</small></span><span class="door"><span class="door-number">18</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 19"><span class="gift"><b>🍫</b><span>Vale por tu dulce favorito</span><small>Día 19</small></span><span class="door"><span class="door-number">19</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 20"><span class="gift"><b>✨</b><span>Haces bonito lo normal</span><small>Día 20</small></span><span class="door"><span class="door-number">20</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 21"><span class="gift"><b>🥞</b><span>Vale por un desayuno especial</span><small>Día 21</small></span><span class="door"><span class="door-number">21</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 22"><span class="gift"><b>🗺️</b><span>Planeemos un viaje juntos</span><small>Día 22</small></span><span class="door"><span class="door-number">22</span></span></label>
+        <label class="day"><input type="checkbox" aria-label="Abrir día 23"><span class="gift"><b>🎁</b><span>Mañana hay algo especial</span><small>Día 23</small></span><span class="door"><span class="door-number">23</span></span></label>
+        <label class="day final"><input type="checkbox" aria-label="Abrir día 24"><span class="gift"><b>🎄</b><span>Feliz Navidad. Te quiero, Raquel</span><small>Día 24</small></span><span class="door"><span class="door-number">24</span></span></label>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const today = new Date();
+    const currentYear = 2026;
+    const days = document.querySelectorAll('.day');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+
+    days.forEach((day) => {
+      const input = day.querySelector('input');
+      const number = Number(day.querySelector('.door').textContent);
+      const unlockDate = new Date(currentYear, 11, number);
+      const storageKey = `adviento-raquel-2026-${number}`;
+      const isUnlocked = today >= unlockDate;
+
+      input.disabled = !isUnlocked;
+      day.classList.toggle('is-locked', !isUnlocked);
+
+      if (isUnlocked && localStorage.getItem(storageKey) === 'open') {
+        input.checked = true;
+        day.classList.add('is-open');
+      }
+
+      input.addEventListener('change', () => {
+        if (input.checked) {
+          localStorage.setItem(storageKey, 'open');
+          day.classList.add('is-open');
+        } else {
+          localStorage.removeItem(storageKey);
+          day.classList.remove('is-open');
+        }
+        updateProgress();
+      });
+    });
+
+    function updateProgress() {
+      const opened = [...days].filter(day => day.querySelector('input').checked).length;
+      progressFill.style.width = `${(opened / days.length) * 100}%`;
+      progressText.textContent = `${opened} / 24 abiertos`;
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
